@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAT.OS</title>
+<style>
+:root{color-scheme:dark;--bg:#09111c;--panel:#111e2d;--cyan:#55e6f2;--muted:#9bb0c4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#17334a,var(--bg) 60%);color:#eaf7ff;font:15px system-ui;min-height:100vh}
+header{padding:18px 20px;border-bottom:1px solid #29445b;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;letter-spacing:2px;color:var(--cyan);font-size:22px}.pill{border:1px solid #287a70;color:#83f4c3;border-radius:20px;padding:5px 10px;font-size:12px}
+main{max-width:900px;margin:auto;padding:20px}.hero{background:linear-gradient(135deg,#142b40,#101b2a);border:1px solid #2d536b;border-radius:18px;padding:24px;margin-bottom:18px}
+h1{margin:0 0 8px;font-size:30px}.muted{color:var(--muted)}.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+button,.app{background:var(--panel);color:#eaf7ff;border:1px solid #29445b;border-radius:14px;padding:15px;cursor:pointer;font:inherit}
+.app{min-height:105px;text-align:left}.app b{display:block;margin-top:8px}.app span{font-size:25px}
+.window{margin-top:16px;background:#0c1724;border:1px solid #31536a;border-radius:16px;padding:18px;min-height:190px}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:420px}.tile{padding:0;aspect-ratio:1;background:#245a82;border-radius:5px;font-weight:bold}.tile.open{background:#1a2c3d}.tile.flag{color:#ffce70}
+input{background:#07111b;color:white;border:1px solid #35536a;border-radius:8px;padding:10px;width:70%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}pre{white-space:pre-wrap;color:#a4f0bd;background:#07111b;padding:12px;border-radius:10px}
+</style></head>
+<body>
+<header><div class="logo">🐱 CAT.OS</div><div class="pill">SIMULATED VM • v1.0</div></header>
+<main>
+<section class="hero"><h1>Welcome, User-1233</h1><div class="muted">CATKERNEL 1.0 · x86_64 concept · Linux-like desktop</div><p>CAT.OS is running in a safe simulated environment. This is a project prototype, not a real bootable operating system.</p></section>
+<section class="apps">
+<button class="app" onclick="openApp('terminal')"><span>⌨️</span><b>CAT-SHELL</b><small class="muted">Terminal</small></button>
+<button class="app" onclick="openApp('files')"><span>📁</span><b>CatManager</b><small class="muted">File manager</small></button>
+<button class="app" onclick="openApp('defender')"><span>🛡️</span><b>CatDefender</b><small class="muted">Threat demo</small></button>
+<button class="app" onclick="openApp('sweeper')"><span>💣</span><b>CatSweeper</b><small class="muted">Minesweeper</small></button>
+</section><section id="window" class="window"><b>Desktop</b><p class="muted">Choose an application to open it.</p></section>
+</main>
+<script>
+const win=document.getElementById('window');
+function openApp(app){
+ if(app==='terminal'){win.innerHTML=`<b>CAT-SHELL</b><pre id="log">CAT.OS Terminal v1.0\\nUser-1233@cat-os:~$</pre><div class="row"><input id="cmd" placeholder="help, whoami, ls, uptime"><button onclick="runCmd()">Run</button></div>`}
+ if(app==='files'){win.innerHTML='<b>CatManager — /home/User-1233</b><p>📁 Documents</p><p>📁 Downloads</p><p>📁 Desktop</p><p>📁 CAT.OS</p><p class="muted">Demo files only; this app does not browse your device storage.</p>'}
+ if(app==='defender'){win.innerHTML='<b>CatDefender</b><p class="pill">SIMULATED PROTECTION ACTIVE</p><p>Threat monitoring: demo mode</p><p>Quarantine: simulated only</p><p class="muted">No real files or processes are scanned or changed.</p>'}
+ if(app==='sweeper'){startSweeper()}
+}
+function runCmd(){let c=document.getElementById('cmd').value.trim(),m={help:'Commands: help, whoami, ls, uptime, clear','whoami':'User-1233 (simulated terminal account)',ls:'apps/  desktop/  documents/  downloads/',uptime:'CAT.OS simulated session active',clear:''};let l=document.getElementById('log');if(c==='clear'){l.textContent='';return}l.textContent+='\\n$ '+c+'\\n'+(m[c]||'Command not found.');}
+function startSweeper(){
+ const mines=[2,7,11,19,22,28,31,36],revealed=new Set(),flags=new Set();let over=false;
+ win.innerHTML='<b>CatSweeper — Minesweeper</b><p class="muted">8×5 board · 8 mines · Tap tiles to reveal; use Flag mode to mark mines.</p><div class="row"><button id="flagMode">Flag mode: OFF</button><button id="restart">Restart</button><span id="status" class="muted">Find all 32 safe tiles.</span></div><div id="board" class="grid"></div>';
+ let flagMode=false;document.getElementById('flagMode').onclick=()=>{flagMode=!flagMode;document.getElementById('flagMode').textContent='Flag mode: '+(flagMode?'ON':'OFF')};
+ document.getElementById('restart').onclick=()=>startSweeper();
+ function ns(i){let a=[];for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++){let r=Math.floor(i/8)+y,c=i%8+x,j=r*8+c;if(r>=0&&r<5&&c>=0&&c<8&&j!==i)a.push(j)}return a}
+ function spread(i){if(i<0||i>=40||revealed.has(i)||mines.includes(i)||flags.has(i))return;revealed.add(i);if(ns(i).filter(n=>mines.includes(n)).length===0)ns(i).forEach(spread)}
+ function draw(){let b=document.getElementById('board');b.innerHTML='';for(let i=0;i<40;i++){let t=document.createElement('button');t.className='tile'+(revealed.has(i)?' open':'')+(flags.has(i)?' flag':'');t.textContent=flags.has(i)?'🚩':revealed.has(i)?(mines.includes(i)?'💣':(ns(i).filter(n=>mines.includes(n)).length||'')):' ';t.onclick=()=>{if(over)return;if(flagMode){flags.has(i)?flags.delete(i):flags.add(i)}else if(!flags.has(i)){if(mines.includes(i)){revealed.add(i);over=true;document.getElementById('status').textContent='BOOM! Mine found. Restart to try again.'}else{spread(i);if(revealed.size===32){over=true;document.getElementById('status').textContent='You win! All safe tiles revealed.'}}}draw()};b.appendChild(t)}}
+ draw()
+}
+</script></body></html>
