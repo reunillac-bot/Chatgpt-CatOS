@@ -26,7 +26,12 @@ input{background:#07111b;color:white;border:1px solid #35536a;border-radius:8px;
 <button class="app" onclick="openApp('files')"><span>📁</span><b>CatManager</b><small class="muted">File manager</small></button>
 <button class="app" onclick="openApp('defender')"><span>🛡️</span><b>CatDefender</b><small class="muted">Threat demo</small></button>
 <button class="app" onclick="openApp('sweeper')"><span>💣</span><b>CatSweeper</b><small class="muted">Minesweeper</small></button>
-</section><section id="window" class="window"><b>Desktop</b><p class="muted">Choose an application to open it.</p></section>
+<button class="app" onclick="openApp('catsys')">
+  <span>🐈</span>
+  <b>CAT.sys</b>
+  <small class="muted">AI Assistant</small>
+</button></section><section id="window" class="window"><b>Desktop</b><p class="muted">Choose an application to open it.</p></section>
+ 
 </main>
 <script>
 const win=document.getElementById('window');
@@ -34,6 +39,9 @@ function openApp(app){
  if(app==='terminal'){win.innerHTML=`<b>CAT-SHELL</b><pre id="log">CAT.OS Terminal v1.0\\nUser-1233@cat-os:~$</pre><div class="row"><input id="cmd" placeholder="help, whoami, ls, uptime"><button onclick="runCmd()">Run</button></div>`}
  if(app==='files'){win.innerHTML='<b>CatManager — /home/User-1233</b><p>📁 Documents</p><p>📁 Downloads</p><p>📁 Desktop</p><p>📁 CAT.OS</p><p class="muted">Demo files only; this app does not browse your device storage.</p>'}
  if(app==='defender'){win.innerHTML='<b>CatDefender</b><p class="pill">SIMULATED PROTECTION ACTIVE</p><p>Threat monitoring: demo mode</p><p>Quarantine: simulated only</p><p class="muted">No real files or processes are scanned or changed.</p>'}
+ if(app==='sweeper'){startSweeper()}
+}
+if(app==='catsys'){startCATsys()}
  if(app==='sweeper'){startSweeper()}
 }
 function runCmd(){let c=document.getElementById('cmd').value.trim(),m={help:'Commands: help, whoami, ls, uptime, clear','whoami':'User-1233 (simulated terminal account)',ls:'apps/  desktop/  documents/  downloads/',uptime:'CAT.OS simulated session active',clear:''};let l=document.getElementById('log');if(c==='clear'){l.textContent='';return}l.textContent+='\\n$ '+c+'\\n'+(m[c]||'Command not found.');}
