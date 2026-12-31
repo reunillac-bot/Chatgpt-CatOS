@@ -37,6 +37,231 @@ function openApp(app){
  if(app==='sweeper'){startSweeper()}
 }
 function runCmd(){let c=document.getElementById('cmd').value.trim(),m={help:'Commands: help, whoami, ls, uptime, clear','whoami':'User-1233 (simulated terminal account)',ls:'apps/  desktop/  documents/  downloads/',uptime:'CAT.OS simulated session active',clear:''};let l=document.getElementById('log');if(c==='clear'){l.textContent='';return}l.textContent+='\\n$ '+c+'\\n'+(m[c]||'Command not found.');}
+ 
+/* =================================
+   CAT.sys ASSISTANT v1.0
+   CAT.OS 2.0
+================================= */
+
+function startCATsys() {
+
+  win.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <h2>🐈 CAT.sys</h2>
+        <small class="muted">CAT.OS Personal Assistant</small>
+      </div>
+      <span class="pill">ONLINE</span>
+    </div>
+
+    <div id="catChat" class="chat"
+      style="height:300px;overflow-y:auto;margin-top:15px;
+      background:#07111b;padding:12px;border-radius:12px">
+
+      <div class="message">
+        <b>CAT.sys:</b><br>
+        Hello, User-1233! 🐾<br>
+        I'm CAT.sys, your personal CAT.OS assistant.
+        How can I help you today?
+      </div>
+
+    </div>
+
+    <div class="row">
+      <input id="catInput"
+        placeholder="Message CAT.sys..."
+        style="flex:1;width:auto">
+      <button id="catSend">Send ➤</button>
+    </div>
+
+    <div class="row">
+      <button id="catClear">Clear chat</button>
+    </div>
+
+    <small class="muted">
+      CAT.sys v1.0 · Local assistant
+    </small>
+  `;
+
+  const input = document.getElementById('catInput');
+  const chat = document.getElementById('catChat');
+
+  document.getElementById('catSend').onclick = sendCATmsg;
+
+  input.addEventListener('keydown', function(e) {
+    if(e.key === 'Enter') sendCATmsg();
+  });
+
+  document.getElementById('catClear').onclick = function() {
+    chat.innerHTML = `
+      <div class="message">
+        <b>CAT.sys:</b><br>
+        Chat cleared! What can I help you with?
+      </div>
+    `;
+  };
+
+  input.focus();
+}
+
+
+/* =================================
+   MESSAGE SYSTEM
+================================= */
+
+function sendCATmsg() {
+
+  const input = document.getElementById('catInput');
+  const chat = document.getElementById('catChat');
+
+  if(!input || !chat) return;
+
+  const message = input.value.trim();
+
+  if(!message) return;
+
+  addCATmessage('You', message);
+
+  const text = message.toLowerCase();
+
+  let reply = "I'm not sure about that yet, User-1233.";
+
+  /* GREETINGS */
+
+  if(
+    text.includes('hello') ||
+    text.includes('hi') ||
+    text.includes('hey')
+  ) {
+    reply = "Hello, User-1233! CAT.sys is ready! 🐱";
+  }
+
+  /* IDENTITY */
+
+  else if(
+    text.includes('who are you') ||
+    text.includes('your name')
+  ) {
+    reply = "I'm CAT.sys, the personal assistant of CAT.OS!";
+  }
+
+  /* VERSION */
+
+  else if(text.includes('version')) {
+    reply = "CAT.OS 2.0 is currently in development!";
+  }
+
+  /* CREATOR */
+
+  else if(
+    text.includes('who made you') ||
+    text.includes('creator')
+  ) {
+    reply = "I was created as part of the CAT.OS project!";
+  }
+
+  /* CATSWEEPER */
+
+  else if(text.includes('catsweeper')) {
+    reply = "CatSweeper is CAT.OS's Minesweeper game. It features an 8×5 board and 8 randomly placed mines!";
+  }
+
+  /* CATMANAGER */
+
+  else if(text.includes('catmanager')) {
+    reply = "CatManager is the simulated file manager of CAT.OS.";
+  }
+
+  /* CATDEFENDER */
+
+  else if(text.includes('catdefender')) {
+    reply = "CatDefender is CAT.OS's simulated threat protection application.";
+  }
+
+  /* CATUBE */
+
+  else if(text.includes('catube')) {
+    reply = "Catube is planned to link CAT.OS users to real YouTube!";
+  }
+
+  /* CAT.OS */
+
+  else if(
+    text.includes('cat.os') ||
+    text.includes('cat os')
+  ) {
+    reply = "CAT.OS is a Linux-inspired simulated operating system website. Meow! 🐾";
+  }
+
+  /* HELP */
+
+  else if(
+    text === 'help' ||
+    text.includes('what can you do')
+  ) {
+    reply = "I can answer questions about CAT.OS, CatSweeper, CatManager, CatDefender, Catube and my identity. Try asking me something!";
+  }
+
+  /* GOODBYE */
+
+  else if(
+    text.includes('bye') ||
+    text.includes('goodbye')
+  ) {
+    reply = "Goodbye, User-1233! CAT.sys will be here when you return. 🐱";
+  }
+
+  /* THANKS */
+
+  else if(text.includes('thank')) {
+    reply = "You're welcome, User-1233! 🐾";
+  }
+
+  addCATmessage('CAT.sys', reply);
+
+  input.value = '';
+  input.focus();
+}
+
+
+/* =================================
+   DISPLAY MESSAGES
+================================= */
+
+function addCATmessage(sender, message) {
+
+  const chat = document.getElementById('catChat');
+
+  if(!chat) return;
+
+  const bubble = document.createElement('div');
+
+  bubble.className = 'message';
+
+  bubble.style.padding = '10px';
+  bubble.style.margin = '8px 0';
+  bubble.style.background =
+    sender === 'You' ? '#174653' : '#142b40';
+  bubble.style.borderRadius = '10px';
+  bubble.style.overflowWrap = 'anywhere';
+
+  const name = document.createElement('b');
+  name.textContent = sender + ': ';
+
+  const content = document.createElement('span');
+  content.textContent = message;
+
+  bubble.appendChild(name);
+  bubble.appendChild(content);
+
+  chat.appendChild(bubble);
+
+  chat.scrollTop = chat.scrollHeight;
+}
+
+
+/* END CAT.sys */
+
 function startSweeper(){
 const mines=[];
 while(mines.length<8){
