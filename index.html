@@ -38,7 +38,15 @@ function openApp(app){
 }
 function runCmd(){let c=document.getElementById('cmd').value.trim(),m={help:'Commands: help, whoami, ls, uptime, clear','whoami':'User-1233 (simulated terminal account)',ls:'apps/  desktop/  documents/  downloads/',uptime:'CAT.OS simulated session active',clear:''};let l=document.getElementById('log');if(c==='clear'){l.textContent='';return}l.textContent+='\\n$ '+c+'\\n'+(m[c]||'Command not found.');}
 function startSweeper(){
- const mines=[2,7,11,19,22,28,31,36],revealed=new Set(),flags=new Set();let over=false;
+const mines=[];
+while(mines.length<8){
+  const position=Math.floor(Math.random()*40);
+  if(!mines.includes(position)){
+    mines.push(position);
+  }
+}
+const revealed=new Set(),flags=new Set();
+let over=false;
  win.innerHTML='<b>CatSweeper — Minesweeper</b><p class="muted">8×5 board · 8 mines · Tap tiles to reveal; use Flag mode to mark mines.</p><div class="row"><button id="flagMode">Flag mode: OFF</button><button id="restart">Restart</button><span id="status" class="muted">Find all 32 safe tiles.</span></div><div id="board" class="grid"></div>';
  let flagMode=false;document.getElementById('flagMode').onclick=()=>{flagMode=!flagMode;document.getElementById('flagMode').textContent='Flag mode: '+(flagMode?'ON':'OFF')};
  document.getElementById('restart').onclick=()=>startSweeper();
