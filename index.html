@@ -43,7 +43,7 @@ function openApp(app){
 if(app==='catsys'){startCATsys()}
 }
 
-}
+
 if(app==='catsys'){startCATsys()}
 }
 }
@@ -56,8 +56,22 @@ if(app==='catsys'){startCATsys()}
   }
  if(app==='sweeper'){startSweeper()}
 
-function runCmd(){let c=document.getElementById('cmd').value.trim(),m={help:'Commands: help, whoami, ls, uptime, clear','whoami':'User-1233 (simulated terminal account)',ls:'apps/  desktop/  documents/  downloads/',uptime:'CAT.OS simulated session active',clear:''};let l=document.getElementById('log');if(c==='clear'){l.textContent='';return}l.textContent+='\\n$ '+c+'\\n'+(m[c]||'Command not found.');}
- 
+function runCmd(){
+let c=document.getElementById('cmd').value.trim(),
+m={
+help:'Commands: help, whoami, ls, uptime, clear',
+'whoami':'User-1233 (simulated terminal account)',
+ls:'apps/ desktop/ documents/ downloads/',
+uptime:'CAT.OS simulated session active',
+clear:''
+};
+let l=document.getElementById('log');
+if(c==='clear'){
+l.textContent='';
+return
+}
+l.textContent+='\n$ '+c+'\n'+(m[c]||'Command not found.');
+}
 /* =================================
    CAT.sys ASSISTANT v1.0
    CAT.OS 2.0
